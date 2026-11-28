@@ -69,6 +69,8 @@ test('the about page carries the artist statement and is linked from the home pa
   await page.getByRole('link', { name: 'about Pixelate' }).click();
   await expect(page.getByRole('heading', { name: 'Artist statement' })).toBeVisible();
   await expect(page.locator('main')).toContainText('the photo never leaves your phone or computer');
+  for (const sel of ['meta[property="og:image"]', 'script[type="application/ld+json"]']) await expect(page.locator(sel)).toHaveCount(1);
+  JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   expect(errors).toEqual([]);
 });
 
