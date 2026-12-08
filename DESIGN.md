@@ -37,11 +37,19 @@ One stack, `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Aria
 ## Layout
 
 - Page width: content held to 1440px (`--page-max`) by padding, centered; at 2560px the column stays 1440px with black either side. Text capped at 70ch (`--measure`).
-- Gutter: 1rem, 2rem from 48rem (768px) up. That is the only breakpoint.
+- Gutter: 1rem, 2rem from 48rem (768px) up.
 - Spacing scale: 0.25, 0.5, 1, 1.5, 2, 3, 4rem (`--space-1` to `--space-7`).
 - Header padding top 3rem; main padding top 2rem; footer 3rem top, 2rem bottom. Body is a flex column so the footer sits at the bottom of short pages.
 - Controls: a wrapping flex row, bottom-aligned, gaps 1.5rem by 2rem. On a phone they stack. The slider is `min(20rem, 80vw)` wide.
 - Canvas: fits the column, max 75svh tall, `image-rendering: pixelated`.
+
+## Responsive behavior
+
+- **Breakpoints**: one, `@media (min-width: 48rem)` (`site/css/style.css:25`), which widens the side gutter from 1rem to 2rem. Everything else is fluid: the title is `clamp(3.5rem, 12vw, 9rem)`, the controls row wraps (`flex-wrap`), and the slider is `min(20rem, 80vw)`.
+- **Phone (390 px) and 320 px**: the file picker, slider and buttons wrap onto their own lines; the canvas shrinks to the column width (`max-width: 100%`, `height: auto`). No sideways scroll on the home, about or 404 page at 320, 390 or 1440 px (checked headless, 2026-12-08).
+- **Wide (2560 px)**: header, main and footer pad to a 1440px column (`max(var(--gutter), calc((100% - 1440px) / 2))`), with the `#0b0b0b` ground either side; text stays at 70ch. The canvas is capped at 75svh tall, so a portrait photo doesn't push the controls off screen.
+- **Canvas scaling**: the canvas backing store is the source photo's own size (`site/js/pixelate.js:33`), not the window or device pixel ratio; CSS shrinks it to fit, and `image-rendering: pixelated` keeps the blocks hard-edged at any scale.
+- **Touch**: buttons, the file picker button, the slider and share links all have `min-height: 44px` (share links also `min-width: 44px`). No `(hover: hover)` or `(pointer: coarse)` rules; the only hover style is the link color. Inline text links in the lede, footer and about page are body text size.
 
 ## Shapes and depth
 
